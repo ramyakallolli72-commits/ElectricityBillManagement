@@ -14,8 +14,4 @@ RUN rm -rf /usr/local/tomcat/webapps/*
 
 COPY --from=build /app/target/ElectricityBillManagement.war /usr/local/tomcat/webapps/ElectricityBillManagement.war
 
-COPY start.sh /start.sh
-
-RUN sed -i 's/\r$//' /start.sh && chmod +x /start.sh
-
-CMD ["/start.sh"]
+CMD sh -c 'sed -i "s/port=\"8080\"/port=\"${PORT:-8080}\"/" /usr/local/tomcat/conf/server.xml && catalina.sh run'
